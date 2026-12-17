@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Profile README Preview — nitinkk0312-jpg</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+    }
+    .tabs { display: flex; gap: 8px; }
+    button {
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1px solid #30363d;
+      background: #21262d;
+      color: #e6edf3;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    button.active {
+      background: #e1141a;
+      border-color: #e1141a;
+      color: #fff;
+    }
+    main {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      padding: 28px 20px 60px;
+      flex-wrap: wrap;
+    }
+    .readme-frame {
+      width: 100%;
+      max-width: 896px;
+      padding: 32px;
+      border-radius: 8px;
+      border: 1px solid #d0d7de;
+    }
+    .readme-frame.light {
+      background: #ffffff;
+      color: #1f2328;
+      border-color: #d0d7de;
+    }
+    .readme-frame.dark {
+      background: #0d1117;
+      color: #e6edf3;
+      border-color: #30363d;
+    }
+    .frame-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+      opacity: 0.7;
+    }
+    .row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5%;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .row img { display: block; height: auto; }
+    .w-100 { width: 100%; }
+    .w-49 { width: 49%; }
+    .w-23 { width: 23.5%; }
+    .row a { display: contents; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>nitinkk0312-jpg</strong> — GitHub README Preview (896px)</div>
+    <div class="tabs">
+      <button id="btn-both" class="active" onclick="setMode('both')">Light &amp; Dark</button>
+      <button id="btn-light" onclick="setMode('light')">Light Only</button>
+      <button id="btn-dark" onclick="setMode('dark')">Dark Only</button>
+    </div>
+  </header>
+  <main id="app"></main>
+  <script>
+    function renderReadme(mode, config) {
+      const card = (name, cls, alt) =>
+        `<img class="${cls}" src="/profile/cards/${name}-${mode}.svg" alt="${alt}" />`;
+
+      const enabledProjects = (config.featuredProjects || []).filter(p => p && p.enabled === true);
+      let projectsHtml = '';
+      if (enabledProjects.length > 0) {
+        projectsHtml += `<div class="row">${card('projects-heading', 'w-100', 'Projects Heading')}</div>`;
+        for (let i = 0; i < enabledProjects.length; i += 2) {
+          const p1 = enabledProjects[i];
+          const p2 = enabledProjects[i + 1];
+          projectsHtml += '<div class="row">';
+          if (p1) projectsHtml += `<a href="${p1.repoUrl}" target="_blank" rel="noopener">${card('project-' + (i + 1), 'w-49', p1.name)}</a>`;
+          if (p2) projectsHtml += `<a href="${p2.repoUrl}" target="_blank" rel="noopener">${card('project-' + (i + 2), 'w-49', p2.name)}</a>`;
+          projectsHtml += '</div>';
+        }
+      }
+
+      const linksHtml = (config.links || [])
+        .map((l, idx) => `<a href="${l.url}" target="_blank" rel="noopener">${card('link-' + (idx + 1), 'w-23', l.label)}</a>`)
+        .join('');
+
+      return `
+        <section class="readme-frame ${mode}" id="frame-${mode}">
+          <div class="frame-label">${mode} mode (GitHub README width: 896px)</div>
+          <div class="row">${card('header', 'w-100', 'Header')}</div>
+          <div class="row">${card('about', 'w-100', 'About')}</div>
+          <div class="row">${card('stack', 'w-100', 'Stack')}</div>
+          <div class="row">
+            ${card('stats', 'w-49', 'Stats')}
+            ${card('languages', 'w-49', 'Languages')}
+          </div>
+          <div class="row">${card('streak', 'w-100', 'Streak')}</div>
+          ${projectsHtml}
+          <div class="row">${linksHtml}</div>
+          <div class="row">${card('footer', 'w-100', 'Footer')}</div>
+        </section>
+      `;
+    }
+
+    fetch('/profile/config.json')
+      .then(r => r.json())
+      .then(config => {
+        document.getElementById('app').innerHTML = renderReadme('light', config) + renderReadme('dark', config);
+      });
+
+    function setMode(m) {
+      document.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      document.getElementById('btn-' + m).classList.add('active');
+      const light = document.getElementById('frame-light');
+      const dark = document.getElementById('frame-dark');
+      if (light) light.style.display = (m === 'both' || m === 'light') ? 'block' : 'none';
+      if (dark) dark.style.display = (m === 'both' || m === 'dark') ? 'block' : 'none';
+    }
+  </script>
+</body>
+</html>

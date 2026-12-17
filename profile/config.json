@@ -1,0 +1,98 @@
+{
+  "username": "nitinkk0312-jpg",
+  "name": "NITIN",
+  "role": "B.Tech CSE (Data Science) student",
+  "location": "Lucknow, India",
+  "about": [
+    {
+      "message": "Labourer Job Opportunity Platform",
+      "date": "2026"
+    },
+    {
+      "message": "Google Studio ,DSA, web development",
+      "date": "2026"
+    },
+    {
+      "message": "Project's Backend Work",
+      "date": "2025"
+    },
+    {
+      "message": "2025",
+      "date": "2025"
+    }
+  ],
+  "stack": [
+    "Java",
+    "Python",
+    "C++",
+    "C",
+    "HTML5",
+    "React",
+    "Git",
+    "GitHub",
+    "Vercel",
+    "Power BI",
+    "Canva",
+    "Adobe Photoshop",
+    "Adobe Acrobat",
+    "NumPy",
+    "JavaScript",
+    "Next.js"
+  ],
+  "featuredProjects": [
+    {
+      "enabled": true,
+      "name": "WorkZen",
+      "repoUrl": "https://github.com/nitinkk0312-jpg/WorkZEN.git",
+      "description": "WorkZen is a full-stack labour job opportunity platform connecting workers with employers through smart job discovery, applications, and AI-powered assistance.",
+      "mainLanguage": "MERN Stack Based Project",
+      "tags": ["react", "node.js", "Mongo DB"]
+    },
+    {
+      "enabled": true,
+      "name": "TODO: Project 2",
+      "repoUrl": "https://github.com/nitinkk0312-jpg",
+      "description": "TODO: Add a one-sentence description for your second featured repository.",
+      "mainLanguage": "TODO: Main language",
+      "tags": ["tag1", "tag2", "tag3"]
+    },
+    {
+      "enabled": true,
+      "name": "TODO: Project 3",
+      "repoUrl": "https://github.com/nitinkk0312-jpg",
+      "description": "TODO: Add a one-sentence description for your third featured repository.",
+      "mainLanguage": "TODO: Main language",
+      "tags": ["tag1", "tag2", "tag3"]
+    },
+    {
+      "enabled": true,
+      "name": "TODO: Project 4",
+      "repoUrl": "https://github.com/nitinkk0312-jpg",
+      "description": "TODO: Add a one-sentence description for your fourth featured repository.",
+      "mainLanguage": "TODO: Main language",
+      "tags": ["tag1", "tag2", "tag3"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com/_.i_am_nitin1048",
+      "icon": "instagram"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/nitinkk0312-jpg",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/nitin-kashyap-188902352/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:nitin.kk0312@gmail.com",
+      "icon": "email"
+    }
+  ]
+}
