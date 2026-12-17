@@ -51,36 +51,12 @@
 </picture>
 </p>
 
-<p align="center">
+<p align="left">
 <a href="https://github.com/nitinkk0312-jpg/WorkZEN.git">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg" />
   <img src="profile/cards/project-1-light.svg" alt="WorkZen project card" width="49%" />
-</picture>
-</a>
-<a href="https://github.com/nitinkk0312-jpg">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg" />
-  <img src="profile/cards/project-2-light.svg" alt="TODO: Project 2 project card" width="49%" />
-</picture>
-</a>
-</p>
-
-<p align="center">
-<a href="https://github.com/nitinkk0312-jpg">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg" />
-  <img src="profile/cards/project-3-light.svg" alt="TODO: Project 3 project card" width="49%" />
-</picture>
-</a>
-<a href="https://github.com/nitinkk0312-jpg">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg" />
-  <img src="profile/cards/project-4-light.svg" alt="TODO: Project 4 project card" width="49%" />
 </picture>
 </a>
 </p>

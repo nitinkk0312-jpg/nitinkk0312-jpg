@@ -79,6 +79,9 @@
       margin-bottom: 14px;
       flex-wrap: wrap;
     }
+    .row.left-align {
+      justify-content: flex-start;
+    }
     .row img { display: block; height: auto; }
     .w-100 { width: 100%; }
     .w-49 { width: 49%; }
@@ -108,7 +111,8 @@
         for (let i = 0; i < enabledProjects.length; i += 2) {
           const p1 = enabledProjects[i];
           const p2 = enabledProjects[i + 1];
-          projectsHtml += '<div class="row">';
+          const rowClass = p2 ? 'row' : 'row left-align';
+          projectsHtml += `<div class="${rowClass}">`;
           if (p1) projectsHtml += `<a href="${p1.repoUrl}" target="_blank" rel="noopener">${card('project-' + (i + 1), 'w-49', p1.name)}</a>`;
           if (p2) projectsHtml += `<a href="${p2.repoUrl}" target="_blank" rel="noopener">${card('project-' + (i + 2), 'w-49', p2.name)}</a>`;
           projectsHtml += '</div>';

@@ -49,7 +49,7 @@
       "tags": ["react", "node.js", "Mongo DB"]
     },
     {
-      "enabled": true,
+      "enabled": false,
       "name": "TODO: Project 2",
       "repoUrl": "https://github.com/nitinkk0312-jpg",
       "description": "TODO: Add a one-sentence description for your second featured repository.",
@@ -57,7 +57,7 @@
       "tags": ["tag1", "tag2", "tag3"]
     },
     {
-      "enabled": true,
+      "enabled": false,
       "name": "TODO: Project 3",
       "repoUrl": "https://github.com/nitinkk0312-jpg",
       "description": "TODO: Add a one-sentence description for your third featured repository.",
@@ -65,7 +65,7 @@
       "tags": ["tag1", "tag2", "tag3"]
     },
     {
-      "enabled": true,
+      "enabled": false,
       "name": "TODO: Project 4",
       "repoUrl": "https://github.com/nitinkk0312-jpg",
       "description": "TODO: Add a one-sentence description for your fourth featured repository.",

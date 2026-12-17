@@ -812,7 +812,8 @@ function buildReadme(config, enabledProjects) {
         const href = p2.repoUrl ?? p2.url ?? '#';
         pair.push(`<a href="${escXml(href)}">\n${pictureTag(`project-${i + 2}`, `${p2.name} project card`, '49%')}\n</a>`);
       }
-      projectSections.push(`<p align="center">\n${pair.join('\n')}\n</p>`);
+      const align = pair.length === 1 ? 'left' : 'center';
+      projectSections.push(`<p align="${align}">\n${pair.join('\n')}\n</p>`);
     }
   }
 
