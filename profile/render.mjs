@@ -867,23 +867,58 @@ async function cleanStaleProjectCards() {
   }
 }
 
+async function fileExists(filePath) {
+  try {
+    await fs.access(filePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function main() {
+  const args = new Set(process.argv.slice(2));
+  const writeReadme = args.has('--write-readme') || process.env.WRITE_README === 'true';
+  const cleanProjects = args.has('--clean-projects') || writeReadme;
+  const useSample = args.has('--use-sample') || process.env.USE_SAMPLE === 'true';
+
   const config = JSON.parse(await fs.readFile(CONFIG_PATH, 'utf8'));
   const enabledProjects = getEnabledProjects(config);
 
-  let data;
+  let data = null;
+  let hasRealData = false;
   try {
     const raw = await fs.readFile(DATA_PATH, 'utf8');
     data = { isSample: false, ...JSON.parse(raw) };
+    hasRealData = true;
     console.log('Using fetched GitHub data from profile/data/github.json');
   } catch {
-    data = buildSampleData(config.username);
-    console.log('No profile/data/github.json found — using sample data with "Sample data" label.');
+    const dataCardNames = [
+      'stats-light.svg',
+      'stats-dark.svg',
+      'languages-light.svg',
+      'languages-dark.svg',
+      'streak-light.svg',
+      'streak-dark.svg',
+    ];
+    const existingDataCards = await Promise.all(
+      dataCardNames.map((f) => fileExists(path.join(CARDS_DIR, f)))
+    );
+    const allDataCardsExist = existingDataCards.every(Boolean);
+
+    if (allDataCardsExist && !useSample) {
+      console.log('No profile/data/github.json found — preserving existing stats, languages, and streak cards.');
+    } else {
+      data = buildSampleData(config.username);
+      console.log('No profile/data/github.json found — using sample data with "Sample data" label.');
+    }
   }
 
   const avatar = await loadOriginalAvatar();
   await fs.mkdir(CARDS_DIR, { recursive: true });
-  await cleanStaleProjectCards();
+  if (cleanProjects) {
+    await cleanStaleProjectCards();
+  }
 
   const jobs = [];
   for (const mode of ['light', 'dark']) {
@@ -891,9 +926,11 @@ async function main() {
     jobs.push(['header', renderHeaderCard(config, avatar, theme), mode]);
     jobs.push(['about', renderAboutCard(config, theme), mode]);
     jobs.push(['stack', renderStackCard(config, theme), mode]);
-    jobs.push(['stats', renderStatsCard(data, theme), mode]);
-    jobs.push(['languages', renderLanguagesCard(data, theme), mode]);
-    jobs.push(['streak', renderStreakCard(data, theme), mode]);
+    if (data) {
+      jobs.push(['stats', renderStatsCard(data, theme), mode]);
+      jobs.push(['languages', renderLanguagesCard(data, theme), mode]);
+      jobs.push(['streak', renderStreakCard(data, theme), mode]);
+    }
 
     if (enabledProjects.length > 0) {
       jobs.push(['projects-heading', renderProjectsHeadingCard(theme), mode]);
@@ -909,18 +946,31 @@ async function main() {
     jobs.push(['footer', renderFooterCard(theme), mode]);
   }
 
-  let count = 0;
+  let checked = 0;
+  let updated = 0;
   for (const [name, svgPromise, mode] of jobs) {
     const svg = await svgPromise;
     const outPath = path.join(CARDS_DIR, `${name}-${mode}.svg`);
-    await fs.writeFile(outPath, svg, 'utf8');
-    count++;
+    let prev = null;
+    try {
+      prev = await fs.readFile(outPath, 'utf8');
+    } catch {
+      // New file
+    }
+    if (prev !== svg) {
+      await fs.writeFile(outPath, svg, 'utf8');
+      updated++;
+    }
+    checked++;
   }
 
-  const readme = buildReadme(config, enabledProjects);
-  await fs.writeFile(README_PATH, readme, 'utf8');
-
-  console.log(`Rendered ${count} SVG cards (${enabledProjects.length} enabled project(s)) to profile/cards/ and updated README.md.`);
+  if (writeReadme) {
+    const readme = buildReadme(config, enabledProjects);
+    await fs.writeFile(README_PATH, readme, 'utf8');
+    console.log(`Processed ${checked} SVG cards (${updated} updated, ${enabledProjects.length} enabled project(s)) and updated README.md.`);
+  } else {
+    console.log(`Processed ${checked} SVG cards (${updated} updated, ${enabledProjects.length} enabled project(s); ${hasRealData ? 'live data' : 'cards-only, README.md preserved'}).`);
+  }
 }
 
 main().catch((err) => {

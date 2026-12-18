@@ -35,14 +35,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node profile/fetch.mjs
 
-      - name: Render SVG cards and README
+      - name: Render SVG cards
         run: node profile/render.mjs
 
       - name: Commit changes if any
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/cards README.md
+          git add profile/cards
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
