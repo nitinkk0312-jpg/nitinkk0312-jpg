@@ -129,7 +129,7 @@
     <rect class="pop" style="animation-delay:1.248s" x="212" y="228" width="19" height="19" rx="3" fill="#FF5A5E"/>
     <rect class="pop" style="animation-delay:1.264s" x="234" y="228" width="19" height="19" rx="3" fill="#FF5A5E"/>
     <rect class="pop" style="animation-delay:1.280s" x="36" y="250" width="19" height="19" rx="3" fill="#FF5A5E"/>
-    <rect class="pop" style="animation-delay:1.296s" x="58" y="250" width="19" height="19" rx="3" fill="#E1141A"/>
+    <rect class="pop" style="animation-delay:1.296s" x="58" y="250" width="19" height="19" rx="3" fill="#FF5A5E"/>
     <rect class="pop" style="animation-delay:1.312s" x="80" y="250" width="19" height="19" rx="3" fill="#E1141A"/>
     <rect class="pop" style="animation-delay:1.328s" x="102" y="250" width="19" height="19" rx="3" fill="#E1141A"/>
     <rect class="pop" style="animation-delay:1.344s" x="124" y="250" width="19" height="19" rx="3" fill="#E1141A"/>
@@ -152,14 +152,14 @@
       <g class="fade" style="animation-delay:0.30s">
         <rect x="296" y="83" width="16" height="16" rx="3.5" fill="#FF5A5E"/>
         <text x="322" y="96" font-size="15" font-weight="700" fill="#FBF3EC">JavaScript</text>
-        <text x="588" y="96" font-size="15" font-weight="400" text-anchor="end" fill="#A98F8B">81%</text>
+        <text x="588" y="96" font-size="15" font-weight="400" text-anchor="end" fill="#A98F8B">82%</text>
       </g>
     
     
       <g class="fade" style="animation-delay:0.44s">
         <rect x="296" y="125" width="16" height="16" rx="3.5" fill="#E1141A"/>
         <text x="322" y="138" font-size="15" font-weight="700" fill="#FBF3EC">Java</text>
-        <text x="588" y="138" font-size="15" font-weight="400" text-anchor="end" fill="#A98F8B">12%</text>
+        <text x="588" y="138" font-size="15" font-weight="400" text-anchor="end" fill="#A98F8B">11%</text>
       </g>
     
     
